@@ -1,6 +1,8 @@
 # Skills
 
-共享的 Agent Skills 仓库，可供 Claude、Codex 和 OpenCode 使用。
+共享的 Agent Skills 仓库，可供 Claude、Codex、OpenCode 使用，也能作为
+[CC Switch](https://github.com/farion1231/cc-switch) 的技能仓库被识别。
+目录布局参考官方 [anthropics/skills](https://github.com/anthropics/skills)。
 
 Skill 是一个包含说明和可选资源的目录。Agent 发现 Skill 后，会根据 `SKILL.md`
 中的描述决定何时加载并执行其中的指令。
@@ -8,13 +10,22 @@ Skill 是一个包含说明和可选资源的目录。Agent 发现 Skill 后，�
 ## 仓库结构
 
 ```text
-skills/
+skills-repo/
 ├── README.md
-├── example-hello/
-│   ├── SKILL.md
-│   ├── cases.json
-│   └── scripts/
-│       └── hello.sh
+├── template/               # 最小 Skill 模板（复制后改名使用）
+│   └── SKILL.md
+├── skills/                 # 所有技能，每个子目录一个 Skill
+│   ├── example-hello/
+│   │   ├── SKILL.md
+│   │   ├── cases.json
+│   │   └── scripts/
+│   │       └── hello.sh
+│   └── <skill-name>/
+│       ├── SKILL.md        # 必需：元数据和 Agent 指令
+│       ├── cases.json      # 必需：评测用例（见「Skill 评测」）
+│       ├── scripts/        # 可选：可执行脚本
+│       ├── references/     # 可选：参考文档
+│       └── assets/         # 可选：模板、图片或其他资源
 ├── scripts/
 │   ├── evaluate.py
 │   └── test_evaluate.py
@@ -22,36 +33,24 @@ skills/
     └── latest.json
 ```
 
-每个 Skill 都使用以下结构：
-
-```text
-<skill-name>/
-├── SKILL.md          # 必需：元数据和 Agent 指令
-├── scripts/          # 可选：可执行脚本
-├── references/       # 可选：参考文档
-└── assets/           # 可选：模板、图片或其他资源
-```
-
-目录名和 `SKILL.md` 中的 `name` 应保持一致，并使用小写字母、数字和连字符。
+`skills/` 下的目录名和 `SKILL.md` 中的 `name` 应保持一致，并使用小写字母、
+数字和连字符。
 
 ## 示例：example-hello
 
-仓库中的 [`example-hello/SKILL.md`](example-hello/SKILL.md) 展示了一个完整的最小
-Skill：
+[`skills/example-hello/SKILL.md`](skills/example-hello/SKILL.md) 展示了一个完整
+的最小 Skill：
 
 - 使用 YAML front matter 声明 `name` 和 `description`
 - 说明何时使用该 Skill
 - 提供可执行步骤
 - 在需要时调用 `scripts/hello.sh`
 
-可以直接让 Agent 读取 `example-hello/SKILL.md`，或先把该目录安装到你的 Agent
-Skill 路径中。
+只要一个带 front matter 的 `SKILL.md` 也可以：复制 `template/` 目录起步。
 
 ## 安装 Skill
 
 ### 从仓库本地安装
-
-在仓库根目录执行：
 
 ```bash
 git clone https://github.com/hu-bo/skills.git
@@ -70,14 +69,14 @@ cd skills
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R example-hello ~/.codex/skills/example-hello
+cp -R skills/example-hello ~/.codex/skills/example-hello
 ```
 
 项目级安装只需把目录复制到对应 Agent 的项目目录：
 
 ```bash
 mkdir -p .codex/skills
-cp -R example-hello .codex/skills/example-hello
+cp -R skills/example-hello .codex/skills/example-hello
 ```
 
 安装后重启或重新加载 Agent 会话。如果 Agent 已运行，可在新的会话中再次确认
@@ -89,20 +88,35 @@ cp -R example-hello .codex/skills/example-hello
 
 ```bash
 mkdir -p ~/.codex/skills
-ln -s "$(pwd)/example-hello" ~/.codex/skills/example-hello
+ln -s "$(pwd)/skills/example-hello" ~/.codex/skills/example-hello
 ```
 
 不要只链接仓库根目录；Skill 目录中必须直接包含 `SKILL.md`。
 
+### 作为 CC Switch 技能仓库
+
+本仓库的 `skills/<skill-name>/SKILL.md` 布局与 `anthropics/skills` 一致，
+CC Switch（v3.8+）在「Skills → 仓库管理」中添加自定义仓库时会递归扫描
+`SKILL.md`，可自动发现全部技能：
+
+1. 仓库 URL 填 `hu-bo/skills`，分支填 `main`（或指定含技能的分支）。
+2. 到「仓库」页签刷新后即可看到技能列表，点「安装到」选择应用。
+3. 主副本存放在 CC Switch 的存储目录（默认 `~/.cc-switch/skills/`），
+   按应用开关同步软链接或副本。
+
+注意：CC Switch 的**本地导入**只识别平铺的 `<skill-name>/SKILL.md` 一层
+目录，不要把整个仓库目录拷进 `~/.cc-switch/skills/` 期望被识别；统一走
+「仓库」渠道安装更新。
+
 ## 添加新 Skill
 
-1. 在仓库根目录创建目录：
+1. 创建目录（可从 `template/` 复制起步）：
 
    ```bash
-   mkdir -p <skill-name>/{scripts,references,assets}
+   mkdir -p skills/<skill-name>/{scripts,references,assets}
    ```
 
-2. 创建 `SKILL.md`：
+2. 创建 `skills/<skill-name>/SKILL.md`：
 
    ```markdown
    ---
@@ -132,15 +146,15 @@ ln -s "$(pwd)/example-hello" ~/.codex/skills/example-hello
 4. 在仓库中测试：
 
    ```bash
-   test -f <skill-name>/SKILL.md
-   sed -n '1,160p' <skill-name>/SKILL.md
+   test -f skills/<skill-name>/SKILL.md
+   sed -n '1,160p' skills/<skill-name>/SKILL.md
    ```
 
 5. 提交并推送：
 
    ```bash
    git switch -c add-<skill-name>
-   git add README.md <skill-name>
+   git add skills/<skill-name>
    git diff --cached
    git commit -m "Add <skill-name> skill"
    git push -u origin add-<skill-name>
@@ -177,7 +191,7 @@ OpenCode 需要已安装并能通过 `opencode` 命令运行。供应商密钥�
 
 ### 为 Skill 编写 good/bad case
 
-在 Skill 目录的 `cases.json` 中维护用例：
+在 Skill 目录的 `skills/<skill-name>/cases.json` 中维护用例：
 
 ```json
 {
@@ -221,7 +235,7 @@ python3 scripts/evaluate.py run --model openai/gpt-4.1
 不包含 `.env`。评测报告是有意保留的仓库文件，可以和 Skill 一起审阅并提交：
 
 ```bash
-git add example-hello/cases.json evaluations/latest.json
+git add skills/example-hello/cases.json evaluations/latest.json
 git commit -m "Add skill evaluation results"
 ```
 

@@ -17,6 +17,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILLS_DIR = ROOT / "skills"
 REPORT_PATH = ROOT / "evaluations" / "latest.json"
 RESERVED_DIRS = {"scripts", "evaluations", "tests"}
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -48,9 +49,11 @@ def load_dotenv(path: Path) -> dict[str, str]:
 
 
 def skill_directories() -> list[Path]:
+    if not SKILLS_DIR.is_dir():
+        return []
     return sorted(
         entry
-        for entry in ROOT.iterdir()
+        for entry in SKILLS_DIR.iterdir()
         if entry.is_dir() and not entry.name.startswith(".") and entry.name not in RESERVED_DIRS
     )
 
