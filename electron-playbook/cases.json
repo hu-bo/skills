@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "ipc-security-review",
+      "prompt": "我的 Electron 应用要把渲染进程的任务列表接入主进程，preload 该怎么暴露接口才安全？"
+    },
+    {
+      "id": "electron-packaging",
+      "prompt": "用 electron-builder 给 Electron 应用配 macOS dmg 双架构打包和自动更新，要注意什么？"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-ark-model",
+      "prompt": "帮我写一篇介绍火山方舟视频生成模型能力演进的技术博客。"
+    }
+  ]
+}
