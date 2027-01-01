@@ -1,0 +1,14 @@
+{
+  "good": [
+    {
+      "id": "consolidate-docs",
+      "prompt": "仓库里 AI 生成的文档太乱了，帮我盘点 docs 目录、合并重复的 Markdown，并检查哪些功能缺文档需要补齐。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-jsdoc",
+      "prompt": "帮我给这个工具函数加上 JSDoc 注释。"
+    }
+  ]
+}
