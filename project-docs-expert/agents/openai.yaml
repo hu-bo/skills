@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目文档管理专家"
+  short_description: "整理 AI 生成的项目文档，核对代码行为，管理设计决策和迭代归档。"
+  default_prompt: "用 $project-docs-expert 盘点这个项目的文档，核对与代码的差异，并给出合并和归档方案。"

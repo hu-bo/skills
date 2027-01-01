@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "browser-screenshot-scrape",
+      "prompt": "用 playwright 打开 https://example.com，截一张整页截图，并把页面上 h1 的文字抓取下来。"
+    },
+    {
+      "id": "debug-ui-flow",
+      "prompt": "帮我在真实浏览器里走一遍这个登录表单的提交流程，调试为什么点击提交后没有跳转到首页。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-cron-backup",
+      "prompt": "帮我写一个 Node.js 定时脚本，每天早上 8 点执行数据库备份。"
+    }
+  ]
+}

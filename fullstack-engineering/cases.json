@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "fullstack-ticket-system",
+      "prompt": "帮我设计并实现一个内部工单系统：前端页面加 Fastify 后端 API，附件要上传到私有 MinIO 存储，需要登录鉴权。"
+    },
+    {
+      "id": "review-cross-stack-feature",
+      "prompt": "这个跨前后端的新用户引导功能代码审查一下，看看模块边界、状态管理和可维护性有没有问题。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-speech",
+      "prompt": "帮我写一篇产品发布会的开场演讲稿，风格要有感染力。"
+    }
+  ]
+}

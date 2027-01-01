@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "regression-for-rule-change",
+      "prompt": "订单折扣规则改了，帮我检查现有测试哪些要更新，用最少的用例补齐这次变更的回归覆盖。"
+    },
+    {
+      "id": "dedupe-test-cases",
+      "prompt": "这套测试用例感觉很多重复，帮我审查一遍，在保证覆盖的前提下把冗余用例合并删掉。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-explain-recursion",
+      "prompt": "帮我解释一下这段递归函数为什么会栈溢出。"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Casdoor 集成"
+  short_description: "接入 Auth Service 与 Casdoor，处理前后端会话、身份映射及认证边界"

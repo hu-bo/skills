@@ -1,0 +1,14 @@
+{
+  "good": [
+    {
+      "id": "scaffold-react-template",
+      "prompt": "用 Vite + React + TypeScript + TanStack Router + shadcn/ui + Zustand 这套栈初始化一个前端模板工程，带登录页骨架和路由。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-jquery",
+      "prompt": "帮我把这个 jQuery 老页面里的轮播插件升级到最新版并修复兼容问题。"
+    }
+  ]
+}
