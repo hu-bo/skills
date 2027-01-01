@@ -17,7 +17,7 @@ class EvaluateTests(unittest.TestCase):
         findings, skills = evaluate.static_check()
 
         self.assertEqual(findings, [])
-        self.assertEqual([skill.name for skill in skills], ["example-hello"])
+        self.assertIn("example-hello", [skill.name for skill in skills])
 
     def test_static_check_requires_both_case_categories(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -65,7 +65,7 @@ class EvaluateTests(unittest.TestCase):
         self.assertFalse(invoked)
 
     def test_evaluate_case_installs_skill_into_isolated_opencode_project(self):
-        skill_dir = evaluate.ROOT / "example-hello"
+        skill_dir = evaluate.SKILLS_DIR / "example-hello"
         case = {
             "id": "greet-agent",
             "prompt": "Say hello to Agent",
@@ -134,7 +134,10 @@ class EvaluateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             report_path = Path(temp_dir) / "report.json"
             with (
-                patch.object(sys, "argv", ["evaluate.py", "run", "--output", str(report_path)]),
+                patch.object(sys, "argv", [
+                    "evaluate.py", "run", "--skill", "example-hello",
+                    "--output", str(report_path),
+                ]),
                 patch.dict(os.environ, {"OPENCODE_MODEL": "test/provider-model"}),
                 patch.object(evaluate.shutil, "which", return_value="/usr/bin/opencode"),
                 patch.object(evaluate.subprocess, "run", side_effect=fake_run) as mock_run,
