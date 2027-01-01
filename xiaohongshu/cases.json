@@ -1,0 +1,14 @@
+{
+  "good": [
+    {
+      "id": "rewrite-as-xiaohongshu",
+      "prompt": "把这段我的项目管理复盘改写成一篇小红书笔记，要有人味、去掉 AI 腔，先给我选题方向和标题备选。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-wechat-article",
+      "prompt": "帮我写一篇微信公众号长文，正式地推广我们的新产品功能。"
+    }
+  ]
+}
