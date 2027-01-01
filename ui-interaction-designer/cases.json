@@ -1,0 +1,14 @@
+{
+  "good": [
+    {
+      "id": "redesign-dashboard-prototype",
+      "prompt": "这个数据看板页面太简陋了，帮我重新设计布局和交互，先出一版 HTML 高保真原型给我确认再改代码。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-api-rename",
+      "prompt": "帮我把这个接口的返回字段命名从驼峰改成下划线。"
+    }
+  ]
+}

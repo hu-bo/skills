@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Interaction Designer"
+  short_description: "Design interactions and component boundaries before coding"
+  default_prompt: "Use $ui-interaction-designer to review this React or Vue UI and prototype its interactions before implementation."
