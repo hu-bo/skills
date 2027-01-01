@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "zhangxuefeng-major-choice",
+      "prompt": "用张雪峰的视角帮我分析一下：孩子高考 580 分，该选计算机专业还是电气专业？"
+    },
+    {
+      "id": "zhangxuefeng-career-switch",
+      "prompt": "切换到张雪峰模式，聊聊我 28 岁要不要从传统行业跳槽去互联网。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-leave-note",
+      "prompt": "帮我写一封明天去看牙医的请假条。"
+    }
+  ]
+}
