@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fastify Backend Template"
+  short_description: "创建 Fastify、Drizzle、Zod 后端模板与完整业务模块"
+  default_prompt: "使用 $fastify-backend-template 创建基于 Fastify、PostgreSQL、Drizzle ORM 和 Zod 的完整可运行后端模板。"

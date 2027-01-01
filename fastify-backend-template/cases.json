@@ -1,0 +1,14 @@
+{
+  "good": [
+    {
+      "id": "scaffold-fastify-module",
+      "prompt": "用 Fastify + PostgreSQL + Drizzle + Zod 的模板结构，在 apps/server/src/modules 下生成一个完整的商品管理业务模块。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-express-leak",
+      "prompt": "帮我排查现有 Express 服务里一个中间件导致的内存泄漏。"
+    }
+  ]
+}
