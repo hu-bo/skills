@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "api-authz-audit",
+      "prompt": "上线前帮我审一下这套 Fastify 接口，重点看有没有越权、注入和密钥泄漏问题。"
+    },
+    {
+      "id": "hardcoded-secret-scan",
+      "prompt": "检查一下这个仓库有没有硬编码的 API Key 或者被误提交的 .env 文件。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-coverage",
+      "prompt": "给用户模块的工具函数补一批单元测试，尽量覆盖边界输入。"
+    }
+  ]
+}
