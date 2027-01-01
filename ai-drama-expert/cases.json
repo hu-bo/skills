@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "drama-product-prd",
+      "prompt": "帮我规划一款面向个人创作者的 AI 漫剧创作工具，写一份带 P0/P1/P2 功能优先级和单集成本指标的 PRD。"
+    },
+    {
+      "id": "seedance-pipeline",
+      "prompt": "我们要接入火山方舟 Seedance 做图生视频，跨镜头角色一致性怎么设计？生成任务失败和限流分别怎么处理？"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-electron-ipc",
+      "prompt": "Electron 打包成 Windows 安装程序时 better-sqlite3 原生模块报错，帮我解决。"
+    }
+  ]
+}
