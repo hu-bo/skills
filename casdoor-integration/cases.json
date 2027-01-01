@@ -1,0 +1,18 @@
+{
+  "good": [
+    {
+      "id": "troubleshoot-callback-refresh",
+      "prompt": "我们的 React 前端接 Casdoor 登录后，回调页面一刷新就掉登录，Fastify 后端的 /api/me 身份校验也偶尔 401，帮我排查这条 OAuth 链路。"
+    },
+    {
+      "id": "integrate-oidc-design",
+      "prompt": "新项目要通过现有 Auth Service 接入 Casdoor 的 OIDC 登录，帮我设计前后端配置、token 存储和静默刷新方案。"
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-countdown",
+      "prompt": "帮我写一个纯前端的倒计时组件，用户离开页面回来后要继续计时。"
+    }
+  ]
+}
