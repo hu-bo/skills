@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full-stack Engineering"
+  short_description: "Build maintainable frontend, Node.js, Python, and Go software"
+  default_prompt: "Use $fullstack-engineering to implement or review this software task with simple boundaries, maintainable code, appropriate abstraction, polished UI when relevant, and proportionate verification."
