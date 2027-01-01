@@ -1,0 +1,4 @@
+interface:
+  display_name: "React Frontend Template"
+  short_description: "创建 React 前端模板，整合路由、API 生成、表单与 Base UI"
+  default_prompt: "使用 $react-frontend-template 创建基于 React、Vite、TanStack、shadcn/ui 和 Base UI 的完整前端工程。"
