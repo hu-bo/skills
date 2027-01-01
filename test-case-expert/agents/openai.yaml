@@ -1,0 +1,4 @@
+interface:
+  display_name: "测试用例编写专家"
+  short_description: "用最少测试用例完整覆盖行为，并让测试随功能持续演进"
+  default_prompt: "用 $test-case-expert 查找并复用关联测试，以最少用例覆盖这次变更。"
