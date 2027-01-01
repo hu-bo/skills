@@ -10,10 +10,16 @@ Skill 是一个包含说明和可选资源的目录。Agent 发现 Skill 后，�
 ```text
 skills/
 ├── README.md
-└── example-hello/
-    ├── SKILL.md
-    └── scripts/
-        └── hello.sh
+├── example-hello/
+│   ├── SKILL.md
+│   ├── cases.json
+│   └── scripts/
+│       └── hello.sh
+├── scripts/
+│   ├── evaluate.py
+│   └── test_evaluate.py
+└── evaluations/
+    └── latest.json
 ```
 
 每个 Skill 都使用以下结构：
@@ -148,3 +154,79 @@ ln -s "$(pwd)/example-hello" ~/.codex/skills/example-hello
 - 使用相对路径引用脚本和资源。
 - 一个 Skill 只处理一个清晰的工作流。
 - 除非已有约定，脚本应避免依赖未声明的工具和网络服务。
+
+## Skill 评测
+
+评测分为两步：**静态检查是运行模型前的门槛**，通过后才使用 OpenCode 对 good
+和 bad case 做触发评测。评测工具只依赖 Python 标准库；运行模型需要本机安装并
+配置 [OpenCode CLI](https://opencode.ai/docs/cli/)。
+
+### 配置 OpenCode 和模型供应商
+
+在仓库根目录创建 `.env`（已加入 `.gitignore`，不要提交密钥）：
+
+```dotenv
+# OpenCode 格式为 provider/model；换成你已配置的供应商和模型
+OPENCODE_MODEL=anthropic/claude-sonnet-4-5
+ANTHROPIC_API_KEY=your-api-key
+```
+
+OpenCode 需要已安装并能通过 `opencode` 命令运行。供应商密钥按 OpenCode 的供应商
+配置要求放入 `.env`；自定义供应商或 base URL 还需按 OpenCode 文档在其配置文件中
+声明。也可在 shell 环境中设置变量，shell 中已有的值优先于 `.env`。
+
+### 为 Skill 编写 good/bad case
+
+在 Skill 目录的 `cases.json` 中维护用例：
+
+```json
+{
+  "good": [
+    {
+      "id": "hello-agent",
+      "prompt": "用问候示例向 Agent 打个招呼。",
+      "assert_contains": ["Hello, Agent!"]
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-math",
+      "prompt": "计算 17 乘以 23。",
+      "assert_contains": ["391"]
+    }
+  ]
+}
+```
+
+good case 预期调用此 Skill，bad case 预期不调用；`assert_contains` 可选，用于
+检查最终回复中必须出现的文本（不区分大小写）。每个 case 都会在隔离的临时项目
+中运行，只将当前待测 Skill 暴露给 OpenCode。
+
+### 执行
+
+```bash
+# 基准：只检查所有 Skill 的 front matter、目录名和 good/bad case 结构
+python3 scripts/evaluate.py check
+
+# 先静态检查，通过后使用 OpenCode 运行全部用例
+python3 scripts/evaluate.py run
+
+# 只运行一个 Skill，或临时指定模型
+python3 scripts/evaluate.py run --skill example-hello
+python3 scripts/evaluate.py run --model openai/gpt-4.1
+```
+
+退出码非零表示静态检查失败、运行器配置错误或有 case 未通过。评测报告默认写入
+`evaluations/latest.json`，包含模型、每条用例的预期/实际触发、结果和回复；报告
+不包含 `.env`。评测报告是有意保留的仓库文件，可以和 Skill 一起审阅并提交：
+
+```bash
+git add example-hello/cases.json evaluations/latest.json
+git commit -m "Add skill evaluation results"
+```
+
+检查评测脚本自身（不调用 OpenCode 或外部模型）：
+
+```bash
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```

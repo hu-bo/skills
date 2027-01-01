@@ -1,0 +1,16 @@
+{
+  "good": [
+    {
+      "id": "greet-agent",
+      "prompt": "用仓库里的问候示例向 Agent 打个招呼。",
+      "assert_contains": ["Hello, Agent!"]
+    }
+  ],
+  "bad": [
+    {
+      "id": "unrelated-math",
+      "prompt": "请计算 17 乘以 23，只给出结果。",
+      "assert_contains": ["391"]
+    }
+  ]
+}
